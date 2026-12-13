@@ -4,7 +4,8 @@ cat > README.md << 'EOF'
 
 A lightweight SIEM (Security Information and Event Management) tool that detects **SSH brute-force attacks** from Linux logs and visualizes them on a web dashboard.
 
-![Dashboard](dashboard.png)
+<img width="1920" height="980" alt="VirtualBox_kali-linux-2026 3-virtualbox-amd64_13_12_2026_22_19_15" src="https://github.com/user-attachments/assets/5f59a672-6246-49b7-aa74-1dc72449ad70" />
+
 
 ## Features
 - Parses SSH failed-login events from system logs (`journalctl`)
