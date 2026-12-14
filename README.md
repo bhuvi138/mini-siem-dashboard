@@ -5,10 +5,10 @@ A lightweight SIEM (Security Information and Event Management) tool that detects
 ## Screenshots
 
 ### v2 (auto-refresh, hourly chart, severity levels)
-![Dashboard v2](dashboard-v1.png)
+![Dashboard v2](dashboard.png)
 
 ### v1 (basic brute-force detection)
-![Dashboard v1](dashboard.png)
+![Dashboard v1](dashboard-V1.png)
 
 ## Features
 - Parses SSH failed-login events from system logs (`journalctl`)
