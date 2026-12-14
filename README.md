@@ -1,20 +1,21 @@
-cd ~/Desktop/new
-cat > README.md << 'EOF'
 # 🛡️ Mini SIEM Dashboard
 
-A lightweight SIEM (Security Information and Event Management) tool that detects **SSH brute-force attacks** from Linux logs and visualizes them on a web dashboard.
+A lightweight SIEM (Security Information and Event Management) tool that detects **SSH brute-force attacks** from Linux logs and visualizes them on a live web dashboard.
 
-<img width="1920" height="980" alt="VirtualBox_kali-linux-2026 3-virtualbox-amd64_13_12_2026_22_19_15" src="https://github.com/user-attachments/assets/5f59a672-6246-49b7-aa74-1dc72449ad70" />
-
+![Dashboard](dashboard.png)
 
 ## Features
 - Parses SSH failed-login events from system logs (`journalctl`)
 - Stores events in SQLite
 - Flags brute-force attempts (5+ failed logins from one IP)
-- Flask dashboard with charts: top attacker IPs, targeted usernames, live alerts
+- **Auto-refresh** every 10 seconds
+- **Failed logins per hour** line chart
+- **Severity levels**: 🟡 Medium (5+ fails), 🔴 High (10+ fails)
+- **`--watch` mode** for the parser (re-parses logs every 10 seconds)
+- Charts for top attacker IPs and targeted usernames
 
 ## Tech Stack
-Python, Flask, SQLite, Chart.js
+Python, Flask, SQLite, Chart.js, Regex
 
 ## How to Run
 ```bash
@@ -23,22 +24,33 @@ sudo systemctl start ssh
 
 # generate fake failed logins (enter wrong passwords)
 ssh fakeuser@localhost
+```
 
-# parse logs, then start dashboard
-sudo python3 parser.py
+Terminal 1 (parser, keeps updating the database):
+```bash
+sudo python3 parser.py --watch
+```
+
+Terminal 2 (dashboard):
+```bash
 python3 app.py
 ```
+
 Open http://127.0.0.1:5000
 
 ## Tested On
-Kali Linux (VirtualBox VM)
+Kali Linux (VirtualBox VM) with simulated attacks
+
+## Changelog
+- **v2**: auto-refresh, hourly chart, severity levels, parser watch mode
+- **v1**: log parser, brute-force detection, basic dashboard
 
 ## Future Improvements
-- Time-based charts (failed logins per hour)
-- Email alerts
+- Real attack test with two VMs (Kali attacker + Ubuntu victim, Hydra)
 - IP geolocation map
+- Email / Telegram alerts
+- More detections (successful login after many fails, new user created, sudo misuse)
 - Windows event log support
 
 ## Author
 Bhuvaneshwaran S (Bumblebee) | B.E. CSE (Cyber Security)
-EOF
